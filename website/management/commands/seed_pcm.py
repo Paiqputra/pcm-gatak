@@ -43,16 +43,28 @@ class Command(BaseCommand):
                 "Pondok Pesantren (MBS), hingga SMA."
             ),
             'sejarah': (
-                "Latar Belakang Muhammadiyah di Kabupaten Sukoharjo (Sumber: PDM Sukoharjo):\n"
-                "Gerakan dakwah Muhammadiyah di wilayah Sukoharjo telah tumbuh subur sejak masa pergerakan "
-                "sebelum berdirinya Pimpinan Daerah Muhammadiyah (PDM) Sukoharjo secara resmi. PCM Gatak "
-                "tercatat sebagai salah satu dari enam cabang awal yang sudah aktif bergerak di Kabupaten Sukoharjo. "
-                "Dakwah persyarikatan di Gatak berakar kuat pada pembinaan jamaah akar rumput, pendirian lembaga "
-                "pendidikan Islam terpadu, dan sinergi kemasyarakatan."
+                "Berdasarkan arsip sejarah Pimpinan Daerah Muhammadiyah (PDM) Sukoharjo (pdmsukoharjo.or.id), "
+                "sebelum PDM Sukoharjo resmi berdiri secara administratif pada tahun 1970 dan masih berada di bawah "
+                "koordinasi Karesidenan Surakarta, gerakan Muhammadiyah di Sukoharjo telah dirintis oleh enam cabang awal.\n\n"
+                "PCM Gatak tercatat sebagai salah satu dari enam cabang perintis tersebut (bersama Kartasura, Blimbing, "
+                "Weru, Baki, dan Bekonang) yang telah berdiri berdasarkan SK Pimpinan Pusat Muhammadiyah. "
+                "Hingga kini, pusat aktivitas dakwah dan pembinaan umat di Cabang Gatak banyak dipusatkan di Komplek Pendopo "
+                "/ Joglo Muhammadiyah Boarding School (MBS) Trangsan bersama Pimpinan Cabang 'Aisyiyah (PCA) Gatak."
             ),
-            'sejarah_khusus': "Informasi sejarah khusus PCM Gatak belum tersedia.",
-            'visi': "Belum tersedia data resmi",
-            'misi': "Belum tersedia data resmi",
+            'sejarah_khusus': (
+                "Catatan tanggal penetapan awal berdirinya PCM Gatak merujuk pada arsip fisik 'SK Pendirian PCM Gatak.pdf'. "
+                "Berdasarkan catatan resmi PDM Sukoharjo, PCM Gatak sudah eksis sejak sebelum PDM Sukoharjo berdiri mandiri pada tahun 1970."
+            ),
+            'visi': (
+                "Menegakkan dan menjunjung tinggi Agama Islam sehingga terwujud masyarakat Islam yang sebenar-benarnya "
+                "(Maksud dan Tujuan Muhammadiyah, Anggaran Dasar Bab III Pasal 6)."
+            ),
+            'misi': (
+                "Menegakkan tauhid yang murni serta menyebarluaskan ajaran Islam bersumber pada Al-Qur'an dan As-Sunnah.\n"
+                "Mengembangkan dakwah amar ma'ruf nahi munkar yang menggembirakan dan mencerahkan masyarakat di Kecamatan Gatak.\n"
+                "Memajukan dan memperbarui amal usaha pendidikan mulai dari PAUD/TK, Madrasah Ibtidaiyah, SMP, MBS, hingga SMA.\n"
+                "Memperkuat konsolidasi 14 Pimpinan Ranting Muhammadiyah (PRM), kaderisasi, dan sinergi sosial kemasyarakatan."
+            ),
             'alamat_sekretariat': "Jogahan, Trangsan, Gatak, Sukoharjo",
             'telepon': "Informasi belum tersedia",
             'email': "Informasi belum tersedia",
@@ -309,39 +321,39 @@ class Command(BaseCommand):
 
         # 2 SMP Muhammadiyah
         smp_list = [
-            ("SMP Muhammadiyah 1", "Kecamatan Gatak, Sukoharjo"),
-            ("SMP Muhammadiyah 2", "Kecamatan Gatak, Sukoharjo"),
+            ("SMP Muhammadiyah 1 Gatak", "Jl. Mangesti Raya, Desa Mayang, Kec. Gatak, Kab. Sukoharjo"),
+            ("SMP Muhammadiyah 2 Gatak", "Jl. Kagokan, Desa Trangsan, Kec. Gatak, Kab. Sukoharjo"),
         ]
         for nama_aum, wil in smp_list:
             AmalUsaha.objects.create(
                 nama=nama_aum,
                 bidang='pendidikan',
                 kategori_pendidikan='smp',
-                deskripsi="Sekolah Menengah Pertama Muhammadiyah yang memadukan kurikulum nasional dan nilai-nilai Islami.",
+                deskripsi="Sekolah Menengah Pertama Muhammadiyah yang memadukan kurikulum nasional dan pembinaan Al-Islam dan Kemuhammadiyahan.",
                 alamat=wil
             )
 
         # 2 Muhammadiyah Boarding School (MBS)
         mbs_list = [
-            ("MBS Putra di Trangsan", "Trangsan, Gatak, Sukoharjo"),
-            ("MBS Putri di Jati", "Jati, Gatak, Sukoharjo"),
+            ("MBS Putra di Trangsan", "Komplek Joglo MBS Trangsan, Kec. Gatak, Kab. Sukoharjo"),
+            ("MBS Putri di Jati", "Desa Jati, Kec. Gatak, Kab. Sukoharjo"),
         ]
         for nama_aum, wil in mbs_list:
             AmalUsaha.objects.create(
                 nama=nama_aum,
                 bidang='pendidikan',
                 kategori_pendidikan='boarding_school',
-                deskripsi="Pondok pesantren modern Muhammadiyah Boarding School untuk pembinaan kader ulama dan intelektual muslim.",
+                deskripsi="Pondok pesantren modern Muhammadiyah Boarding School untuk pembinaan kader ulama serta pusat kegiatan kajian rutin warga persyarikatan.",
                 alamat=wil
             )
 
         # 1 SMA Muhammadiyah
         AmalUsaha.objects.create(
-            nama="SMA Muhammadiyah 5",
+            nama="SMAS Muhammadiyah 5 Gatak",
             bidang='pendidikan',
             kategori_pendidikan='sma',
-            deskripsi="Sekolah Menengah Atas Muhammadiyah di wilayah Gatak dengan keunggulan akademik dan akhlakul karimah.",
-            alamat="Kecamatan Gatak, Kabupaten Sukoharjo"
+            deskripsi="Sekolah Menengah Atas Muhammadiyah (NPSN: 20310431) dengan keunggulan akademik dan pembentukan akhlakul karimah.",
+            alamat="Desa Blimbing, Kec. Gatak, Kab. Sukoharjo 57557"
         )
         self.stdout.write("  [OK] Data 23 Unit AUM Pendidikan berhasil dimasukkan.")
 
@@ -407,10 +419,45 @@ class Command(BaseCommand):
                 'kategori': "Pemberdayaan Masyarakat",
                 'catatan_redaksi': "Kegiatan diselenggarakan oleh PCA Gatak, dihadiri oleh Sugeng (Bendahara PCM) dan Salim (Majelis Dikdasmen PCM).",
             },
+            {
+                'judul': "Ketua PCM Gatak Buka Musypimcab I PCA 'Aisyiyah Gatak di Joglo MBS Trangsan",
+                'ringkasan': "Ketua PCM Gatak Drs. H. Rombe Mustajab, M.Hum. menghadiri dan membuka Musyawarah Pimpinan Cabang (Musypimcab) I PCA 'Aisyiyah Gatak periode 2022–2027.",
+                'isi': (
+                    "GATAK — Pimpinan Cabang 'Aisyiyah (PCA) Gatak menyelenggarakan Musyawarah Pimpinan Cabang (Musypimcab) I Tahun 1447 H "
+                    "bertempat di Joglo Muhammadiyah Boarding School (MBS) Trangsan, Kecamatan Gatak, pada Jumat, 27 Juni 2025.\n\n"
+                    "Mengusung tema 'Dinamisasi Perempuan Berkemajuan Mewujudkan Gatak Berkeadilan', acara ini dihadiri jajaran pimpinan harian, "
+                    "perwakilan 14 Pimpinan Ranting 'Aisyiyah (PRA), serta dibuka oleh Ketua PCM Gatak Drs. H. Rombe Mustajab, M.Hum. "
+                    "Dalam sambutannya, Rombe Mustajab mengapresiasi kekompakan serta loyalitas program kerja PCA Gatak dalam menggerakkan dakwah "
+                    "pendidikan, ekonomi, dan sosial di Kecamatan Gatak."
+                ),
+                'tanggal_terbit': timezone.make_aware(datetime(2025, 6, 29, 9, 0)),
+                'status_terbit': 'terbit',
+                'sumber_nama': "Muhammadiyah Solo",
+                'sumber_url': "https://muhammadiyahsolo.com/20250629/pca-aisyiyah-gatak-gelar-musypimcab-i-tahun-1447-h-10747",
+                'kategori': "Persyarikatan",
+                'catatan_redaksi': "Kegiatan diselenggarakan oleh PCA 'Aisyiyah Gatak dengan pembukaan dan sambutan resmi oleh Ketua PCM Gatak.",
+            },
+            {
+                'judul': "Koordinasi Titik Penyelenggaraan Sholat Idulfitri 1445 H oleh PCM Gatak",
+                'ringkasan': "PCM Gatak memfasilitasi penyelenggaraan Sholat Idulfitri 1445 H di berbagai titik ranting termasuk Halaman SDN Tempel, Lapangan SLBN Klaseman, dan Sanggung.",
+                'isi': (
+                    "SUKOHARJO — Selaras dengan Maklumat Pimpinan Pusat Muhammadiyah tentang penetapan 1 Syawal 1445 H pada Rabu, 10 April 2024, "
+                    "Pimpinan Cabang Muhammadiyah (PCM) Gatak merilis daftar lokasi penyelenggaraan Sholat Idulfitri bersama jajaran imam dan khatib.\n\n"
+                    "Titik penyelenggaraan di wilayah Kecamatan Gatak tersebar di sejumlah ranting, di antaranya Halaman SD Negeri Tempel, "
+                    "Lapangan SLBN Klaseman, wilayah Sanggung, serta titik-titik PRM lainnya se-Kecamatan Gatak. Informasi lokasi dan petugas "
+                    "diumumkan melalui kanal resmi Pimpinan Daerah Muhammadiyah (PDM) Sukoharjo untuk memudahkan jamaah menunaikan ibadah."
+                ),
+                'tanggal_terbit': timezone.make_aware(datetime(2024, 4, 10, 6, 0)),
+                'status_terbit': 'terbit',
+                'sumber_nama': "PDM Sukoharjo",
+                'sumber_url': "https://pdmsukoharjo.or.id/lokasi-sholat-idul-fitri-1445-h-di-wilayah-kecamatan-gatak-pcm-gatak/",
+                'kategori': "Dakwah & Pengajian",
+                'catatan_redaksi': "Arsip informasi resmi koordinasi titik Sholat Idulfitri PCM Gatak yang dipublikasikan melalui PDM Sukoharjo.",
+            },
         ]
         for b in berita_data:
             Berita.objects.create(**b)
-        self.stdout.write("  [OK] Data 3 Berita terverifikasi dari sumber internet resmi berhasil dimasukkan.")
+        self.stdout.write("  [OK] Data 5 Berita terverifikasi dari sumber internet resmi berhasil dimasukkan.")
 
         # ----------------------------------------------------------------------
         # 7. Agenda Kegiatan
@@ -540,9 +587,33 @@ class Command(BaseCommand):
                 'tanggal_akses': datetime(2026, 11, 16).date(),
                 'keterangan': "Situs resmi PDM Sukoharjo."
             },
+            {
+                'nama_sumber': "PP Muhammadiyah — Anggaran Dasar Muhammadiyah",
+                'url_sumber': "https://muhammadiyah.or.id/anggaran-dasar/",
+                'jenis': 'publik',
+                'jenis_informasi': "Rumusan resmi Maksud, Tujuan, Identitas Gerakan, dan Usaha Pokok Persyarikatan Muhammadiyah sebagai acuan visi dan misi.",
+                'tanggal_akses': datetime(2026, 12, 1).date(),
+                'keterangan': "Situs resmi Pimpinan Pusat Muhammadiyah."
+            },
+            {
+                'nama_sumber': "Muhammadiyah Solo — Musypimcab I PCA Gatak",
+                'url_sumber': "https://muhammadiyahsolo.com/20250629/pca-aisyiyah-gatak-gelar-musypimcab-i-tahun-1447-h-10747",
+                'jenis': 'publik',
+                'jenis_informasi': "Dokumentasi pembukaan Musypimcab I PCA 'Aisyiyah Gatak oleh Ketua PCM Gatak di Joglo MBS Trangsan (Juni 2025).",
+                'tanggal_akses': datetime(2026, 12, 1).date(),
+                'keterangan': "Portal berita Muhammadiyah Solo Raya."
+            },
+            {
+                'nama_sumber': "PDM Sukoharjo — Lokasi Sholat Idulfitri 1445 H PCM Gatak",
+                'url_sumber': "https://pdmsukoharjo.or.id/lokasi-sholat-idul-fitri-1445-h-di-wilayah-kecamatan-gatak-pcm-gatak/",
+                'jenis': 'publik',
+                'jenis_informasi': "Daftar titik lokasi penyelenggaraan Sholat Idulfitri 1445 H di bawah koordinasi PCM Gatak.",
+                'tanggal_akses': datetime(2026, 12, 1).date(),
+                'keterangan': "Situs resmi PDM Sukoharjo."
+            },
         ]
         for s in sumber_list:
             SumberInformasi.objects.create(**s)
-        self.stdout.write("  [OK] Data 10 Sumber Informasi & Verifikasi berhasil dimasukkan.")
+        self.stdout.write("  [OK] Data 13 Sumber Informasi & Verifikasi berhasil dimasukkan.")
 
         self.stdout.write(self.style.SUCCESS("BERHASIL: Seluruh data riil PCM Gatak telah disinkronkan ke database!"))
