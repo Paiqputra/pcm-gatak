@@ -4,12 +4,11 @@
 {% block title %}Hubungi Sekretariat | PCM GATAK{% endblock %}
 
 {% block content %}
-<!-- Page Header -->
-<div class="py-4 py-md-5 bg-white border-bottom">
-  <div class="container text-center">
-    <span class="badge badge-muh mb-2">Aspirasi & Layanan</span>
-    <h1 class="fw-extrabold text-dark mb-2">Hubungi Sekretariat PCM Gatak</h1>
-    <p class="text-muted mx-auto mb-0" style="max-width: 650px;">
+<div class="page-header-pcm">
+  <div class="container">
+    <span class="section-tag">Layanan &amp; Aspirasi</span>
+    <h1>Hubungi Sekretariat PCM Gatak</h1>
+    <p class="mb-0" style="color: var(--ink-muted); max-width: 650px;">
       Sampaikan pesan, masukan, pertanyaan, atau permohonan informasi kepada pimpinan persyarikatan.
     </p>
   </div>
@@ -17,11 +16,10 @@
 
 <div class="container py-4 py-md-5">
   <div class="row g-4 g-lg-5">
-    <!-- Formulir Kontak -->
     <div class="col-12 col-lg-7">
-      <div class="card card-custom p-4 p-md-5">
-        <h4 class="fw-bold text-dark mb-1">Formulir Pesan Masuk</h4>
-        <p class="text-muted small mb-4">Silakan lengkapi formulir di bawah ini dengan data yang valid.</p>
+      <div class="card-custom p-4 p-md-5">
+        <h3 class="h4 fw-bold mb-1" style="color: var(--muh-blue-dark);">Formulir Pesan Masuk</h3>
+        <p class="small mb-4" style="color: var(--ink-muted);">Silakan lengkapi formulir di bawah ini dengan data yang valid.</p>
 
         <form method="post" novalidate>
           {% csrf_token %}
@@ -74,54 +72,50 @@
             {% endif %}
           </div>
 
-          <button type="submit" class="btn btn-muh-primary px-4 py-2 w-100 fw-bold">
-            <i class="bi bi-send-fill me-1"></i> Kirimkan Pesan
+          <button type="submit" class="btn btn-muh-primary w-100">
+            Kirimkan Pesan
           </button>
         </form>
       </div>
     </div>
 
-    <!-- Informasi Kontak Langsung -->
     <div class="col-12 col-lg-5">
-      <div class="card card-custom p-4 p-md-5 bg-white mb-4">
-        <h5 class="fw-bold text-success mb-3">Sekretariat Resmi</h5>
-        
-        <div class="d-flex gap-3 mb-4">
-          <div class="p-2 bg-success-subtle text-success rounded-3 flex-shrink-0" style="height: fit-content;">
-            <i class="bi bi-geo-alt-fill fs-5"></i>
-          </div>
-          <div>
-            <h6 class="fw-bold mb-1">Alamat</h6>
-            <p class="text-muted small mb-0">{{ profil.alamat_sekretariat|default:"Jogahan, Trangsan, Gatak, Sukoharjo, Jawa Tengah" }}</p>
-          </div>
-        </div>
+      <div class="card-custom p-4 mb-4" style="border-top: 3px solid var(--muh-blue);">
+        <h5 class="fw-bold mb-3 pb-2 border-bottom" style="color: var(--muh-blue-dark); border-color: var(--border-color) !important;">Sekretariat Resmi</h5>
 
-        <div class="d-flex gap-3 mb-4">
-          <div class="p-2 bg-success-subtle text-success rounded-3 flex-shrink-0" style="height: fit-content;">
-            <i class="bi bi-telephone-fill fs-5"></i>
-          </div>
-          <div>
-            <h6 class="fw-bold mb-1">Telepon</h6>
-            <p class="text-muted small mb-0">{{ profil.telepon|default:"Informasi belum tersedia" }}</p>
-          </div>
-        </div>
+        <dl class="small mb-0">
+          <dt style="color: var(--ink-subtle); font-weight: 600;">Alamat Sekretariat</dt>
+          <dd class="mb-3 text-dark">{{ profil.alamat_sekretariat|default:"Jogahan, Trangsan, Gatak, Sukoharjo, Jawa Tengah" }}</dd>
 
-        <div class="d-flex gap-3">
-          <div class="p-2 bg-success-subtle text-success rounded-3 flex-shrink-0" style="height: fit-content;">
-            <i class="bi bi-envelope-fill fs-5"></i>
-          </div>
-          <div>
-            <h6 class="fw-bold mb-1">Email</h6>
-            <p class="text-muted small mb-0">{{ profil.email|default:"Informasi belum tersedia" }}</p>
-          </div>
+          <dt style="color: var(--ink-subtle); font-weight: 600;">Pusat Kegiatan Dakwah</dt>
+          <dd class="mb-3 text-dark">Komplek Pendopo / Joglo MBS Trangsan, Kec. Gatak</dd>
+
+          <dt style="color: var(--ink-subtle); font-weight: 600;">Telepon</dt>
+          <dd class="mb-3">{{ profil.telepon|default:"Informasi belum tersedia" }}</dd>
+
+          <dt style="color: var(--ink-subtle); font-weight: 600;">Email</dt>
+          <dd class="mb-0">{{ profil.email|default:"Informasi belum tersedia" }}</dd>
+        </dl>
+      </div>
+
+      <!-- Peta Wilayah Kecamatan Gatak / Trangsan -->
+      <div class="card-custom overflow-hidden mb-4">
+        <div class="p-3 border-bottom small fw-bold" style="background-color: var(--muh-blue-soft); color: var(--muh-blue-dark); border-color: var(--border-color) !important;">
+          Peta Wilayah Trangsan, Kec. Gatak
+        </div>
+        <div class="ratio ratio-16x9">
+          <iframe
+            title="Peta Wilayah Trangsan, Gatak, Sukoharjo"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=110.710%2C-7.605%2C110.745%2C-7.575&layer=mapnik"
+            style="border: 0;"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
         </div>
       </div>
 
-      <div class="card card-custom p-4 bg-light border-0">
-        <h6 class="fw-bold text-dark mb-2"><i class="bi bi-shield-check text-success me-1"></i> Privasi & Etika</h6>
-        <p class="small text-muted mb-0">
-          Nomor WhatsApp atau kontak pribadi pengurus tidak ditampilkan demi menjaga privasi. Seluruh pesan yang dikirimkan melalui formulir ini akan tersimpan aman ke database sekretariat PCM Gatak.
-        </p>
+      <div class="note-brand small">
+        <strong>Privasi &amp; Etika:</strong> Nomor WhatsApp atau kontak pribadi pengurus tidak ditampilkan demi menjaga privasi. Seluruh pesan melalui formulir ini tersimpan aman ke database sekretariat PCM Gatak.
       </div>
     </div>
   </div>
