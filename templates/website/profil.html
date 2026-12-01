@@ -4,120 +4,103 @@
 {% block title %}Profil & Sejarah | PCM GATAK{% endblock %}
 
 {% block content %}
-<!-- Page Header -->
-<div class="py-4 py-md-5 bg-white border-bottom">
-  <div class="container text-center">
-    <span class="badge badge-muh mb-2">Profil Organisasi</span>
-    <h1 class="fw-extrabold text-dark mb-2">Profil & Sejarah PCM Gatak</h1>
-    <p class="text-muted mx-auto mb-0" style="max-width: 650px;">
-      Informasi resmi mengenai kedudukan, latar belakang historis persyarikatan, serta wilayah dakwah Pimpinan Cabang Muhammadiyah Gatak.
+<div class="page-header-pcm">
+  <div class="container">
+    <span class="section-tag">Profil Organisasi</span>
+    <h1>Profil &amp; Sejarah PCM Gatak</h1>
+    <p class="mb-0" style="color: var(--ink-muted); max-width: 680px;">
+      Kedudukan organisasi, latar belakang historis cabang perintis di Sukoharjo, serta maksud, tujuan, dan visi-misi gerakan persyarikatan.
     </p>
   </div>
 </div>
 
 <div class="container py-4 py-md-5">
   <div class="row g-4 g-lg-5">
-    <!-- Main Content -->
     <div class="col-lg-8">
-      <!-- Deskripsi Organisasi -->
-      <div class="card card-custom p-4 p-md-5 mb-4">
-        <h3 class="fw-bold text-success mb-3">
-          <i class="bi bi-info-circle-fill me-2"></i>Tentang PCM Gatak
-        </h3>
-        <p class="text-muted leading-relaxed mb-3">
+      <!-- Tentang -->
+      <div class="card-custom p-4 p-md-5 mb-4">
+        <h2 class="h4 mb-3" style="color: var(--muh-blue-dark);">Tentang PCM Gatak</h2>
+        <p class="mb-3" style="line-height: 1.75;">
           {{ profil.tentang }}
         </p>
-        <div class="p-3 bg-light rounded-3 border-start border-3 border-success small text-muted">
-          <i class="bi bi-geo-alt-fill text-success me-1"></i>
-          <strong>Alamat Sekretariat:</strong> {{ profil.alamat_sekretariat }}
+        <div class="note-brand small">
+          <strong>Alamat Sekretariat:</strong> {{ profil.alamat_sekretariat }} &middot;
+          <strong>Pusat Kegiatan:</strong> Komplek Pendopo / Joglo MBS Trangsan, Gatak.
         </div>
       </div>
 
-      <!-- Latar Belakang Muhammadiyah di Sukoharjo -->
-      <div class="card card-custom p-4 p-md-5 mb-4">
-        <h3 class="fw-bold text-success mb-3">
-          <i class="bi bi-hourglass-split me-2"></i>Latar Belakang Muhammadiyah di Sukoharjo
-        </h3>
-        <p class="text-muted leading-relaxed mb-3">
-          Berdasarkan dokumentasi sejarah PDM Sukoharjo (sumber: <em>pdmsukoharjo.or.id</em>), gerakan dakwah persyarikatan Muhammadiyah di Kabupaten Sukoharjo telah berakar sejak masa pergerakan, jauh sebelum berdirinya PDM Sukoharjo secara administratif.
-        </p>
-        <p class="text-muted leading-relaxed mb-3">
-          <strong>PCM Gatak tercatat sebagai salah satu dari enam cabang awal</strong> yang telah berdiri dan beraktivitas menggerakkan amal usaha serta pembinaan umat di Kabupaten Sukoharjo sebelum pembentukan struktur daerah secara resmi.
-        </p>
-        <div class="alert alert-warning border-0 small mb-0">
-          <i class="bi bi-exclamation-circle-fill me-2"></i>
-          <strong>Catatan Sejarah Khusus PCM Gatak:</strong> {{ profil.sejarah_khusus }}
+      <!-- Sejarah -->
+      <div class="card-custom p-4 p-md-5 mb-4">
+        <h2 class="h4 mb-3" style="color: var(--muh-blue-dark);">Latar Belakang Historis di Sukoharjo</h2>
+        <div class="mb-3" style="line-height: 1.75;">
+          {{ profil.sejarah|linebreaks }}
+        </div>
+        <div class="note-caution">
+          <strong>Arsip &amp; Catatan Khusus:</strong> {{ profil.sejarah_khusus }}
         </div>
       </div>
 
       <!-- Visi & Misi -->
-      <div class="card card-custom p-4 p-md-5">
-        <h3 class="fw-bold text-success mb-3">
-          <i class="bi bi-compass-fill me-2"></i>Visi & Misi Organisasi
-        </h3>
-        
-        <div class="p-4 bg-light rounded-3 mb-3 border">
-          <h6 class="fw-bold text-dark mb-2">Visi:</h6>
-          <p class="text-muted fst-italic mb-0">
-            {{ profil.visi }}
-          </p>
+      <div class="card-custom p-4 p-md-5">
+        <h2 class="h4 mb-3" style="color: var(--muh-blue-dark);">Maksud, Tujuan, Visi &amp; Misi</h2>
+
+        <div class="p-3 rounded-2 mb-3 border" style="background-color: var(--muh-blue-soft); border-color: var(--border-color) !important;">
+          <div class="small fw-bold text-uppercase mb-1" style="color: var(--muh-blue); letter-spacing: 0.05em;">Visi / Tujuan Persyarikatan</div>
+          <p class="mb-0 fw-semibold text-dark">{{ profil.visi }}</p>
         </div>
 
-        <div class="p-4 bg-light rounded-3 border">
-          <h6 class="fw-bold text-dark mb-2">Misi:</h6>
-          <p class="text-muted fst-italic mb-0">
-            {{ profil.misi }}
-          </p>
+        <div class="p-3 rounded-2 border mb-3" style="background-color: var(--bg-page); border-color: var(--border-color) !important;">
+          <div class="small fw-bold text-uppercase mb-2" style="color: var(--muh-green); letter-spacing: 0.05em;">Misi &amp; Usaha Gerakan</div>
+          {% if profil.misi_list %}
+            <ol class="mb-0 ps-3 small" style="color: var(--ink-body); line-height: 1.7;">
+              {% for butir in profil.misi_list %}
+                <li class="mb-1">{{ butir }}</li>
+              {% endfor %}
+            </ol>
+          {% else %}
+            <p class="mb-0 small fst-italic" style="color: var(--ink-muted);">{{ profil.misi }}</p>
+          {% endif %}
         </div>
-        <small class="text-muted mt-2 d-block fst-italic">
-          * Catatan: Sesuai aturan transparansi data akademik, visi dan misi tidak dikarang bebas dan menunggu ketetapan resmi dari pengurus PCM Gatak.
-        </small>
+
+        <p class="small mb-0 fst-italic" style="color: var(--ink-subtle);">
+          * Mengacu pada Anggaran Dasar &amp; Anggaran Rumah Tangga Persyarikatan Muhammadiyah (<a href="https://muhammadiyah.or.id/anggaran-dasar/" target="_blank" rel="noopener noreferrer" style="color: var(--muh-blue);">muhammadiyah.or.id/anggaran-dasar/</a>).
+        </p>
       </div>
     </div>
 
-    <!-- Sidebar Info Organisasi -->
+    <!-- Sidebar -->
     <div class="col-lg-4">
-      <div class="card card-custom p-4 sticky-top" style="top: 90px;">
-        <h5 class="fw-bold mb-3 pb-2 border-bottom text-success">
-          <i class="bi bi-building me-1"></i> Identitas PCM Gatak
+      <div class="card-custom p-4 sticky-top" style="top: 86px; border-top: 3px solid var(--muh-blue);">
+        <h5 class="fw-bold mb-3 pb-2 border-bottom" style="color: var(--muh-blue-dark); border-color: var(--border-color) !important;">
+          Identitas Organisasi
         </h5>
-        
-        <div class="mb-3">
-          <small class="text-muted d-block fw-semibold">Nama Lengkap:</small>
-          <span class="fw-bold text-dark">{{ profil.nama }}</span>
-        </div>
 
-        <div class="mb-3">
-          <small class="text-muted d-block fw-semibold">Nama Singkat / Panggilan:</small>
-          <span class="badge bg-success-subtle text-success fs-6">{{ profil.nama_singkat }}</span>
-        </div>
+        <dl class="small mb-4">
+          <dt style="color: var(--ink-subtle); font-weight: 600;">Nama Organisasi</dt>
+          <dd class="fw-semibold text-dark mb-3">{{ profil.nama }}</dd>
 
-        <div class="mb-3">
-          <small class="text-muted d-block fw-semibold">Wilayah Kerja:</small>
-          <span>Kecamatan Gatak, Kabupaten Sukoharjo, Jawa Tengah</span>
-        </div>
+          <dt style="color: var(--ink-subtle); font-weight: 600;">Nama Singkat</dt>
+          <dd class="mb-3">{{ profil.nama_singkat }}</dd>
 
-        <div class="mb-3">
-          <small class="text-muted d-block fw-semibold">Alamat Sekretariat:</small>
-          <span class="text-dark">{{ profil.alamat_sekretariat }}</span>
-        </div>
+          <dt style="color: var(--ink-subtle); font-weight: 600;">Wilayah Kerja</dt>
+          <dd class="mb-3">Kecamatan Gatak, Kabupaten Sukoharjo, Jawa Tengah</dd>
 
-        <div class="mb-3">
-          <small class="text-muted d-block fw-semibold">Status Pimpinan:</small>
-          <span>Periode Muktamar ke-48 (2022–2027)</span>
-        </div>
+          <dt style="color: var(--ink-subtle); font-weight: 600;">Alamat Sekretariat</dt>
+          <dd class="mb-3">{{ profil.alamat_sekretariat }}</dd>
 
-        <div class="mb-4">
-          <small class="text-muted d-block fw-semibold">Jumlah Anggota ber-KTAM:</small>
-          <span class="badge bg-secondary-subtle text-secondary fs-6">{{ profil.jumlah_anggota_ktam }}</span>
-        </div>
+          <dt style="color: var(--ink-subtle); font-weight: 600;">Periode Pimpinan</dt>
+          <dd class="mb-3">Muktamar ke-48 (2022–2027)</dd>
 
-        <div class="d-flex flex-column gap-2">
-          <a href="{% url 'website:pimpinan' %}" class="btn btn-muh-primary w-100">
-            <i class="bi bi-people-fill me-1"></i> Lihat Susunan Pimpinan
+          <dt style="color: var(--ink-subtle); font-weight: 600;">Anggota Ber-KTAM</dt>
+          <dd class="mb-0">{{ profil.jumlah_anggota_ktam }}</dd>
+        </dl>
+
+        <div class="d-grid gap-2">
+          <a href="{% url 'website:pimpinan' %}" class="btn btn-muh-primary btn-sm">
+            Lihat Susunan Pimpinan
           </a>
-          <a href="{% url 'website:sumber_informasi' %}" class="btn btn-outline-secondary btn-sm w-100">
-            <i class="bi bi-shield-check me-1"></i> Sumber & Verifikasi Data
+          <a href="{% url 'website:sumber_informasi' %}" class="btn btn-muh-outline-primary btn-sm">
+            Sumber &amp; Verifikasi Data
           </a>
         </div>
       </div>

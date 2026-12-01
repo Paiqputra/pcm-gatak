@@ -4,47 +4,42 @@
 {% block title %}Dokumen & Unduhan | {{ profil_organisasi.nama|default:"PCM Gatak" }}{% endblock %}
 
 {% block content %}
-<!-- Page Header -->
-<div class="py-5 bg-white border-bottom">
-  <div class="container text-center">
-    <span class="badge badge-muh mb-2">Publikasi & Dokumen</span>
-    <h1 class="fw-extrabold text-dark mb-2">Pusat Unduhan Dokumen</h1>
-    <p class="text-muted mx-auto mb-0" style="max-width: 650px;">
+<div class="page-header-pcm">
+  <div class="container">
+    <span class="section-tag">Publikasi &amp; Dokumen</span>
+    <h1>Pusat Unduhan Dokumen</h1>
+    <p class="mb-0" style="color: var(--ink-muted); max-width: 650px;">
       Arsip berkas, surat edaran, panduan kegiatan, dan dokumen resmi Pimpinan Cabang Muhammadiyah Gatak.
     </p>
   </div>
 </div>
 
-<div class="container py-5">
+<div class="container py-4 py-md-5">
   <div class="row g-4">
     {% for dok in dokumen_list %}
       <div class="col-md-6">
-        <div class="card card-custom p-4 h-100">
-          <div class="d-flex align-items-start gap-3">
-            <div class="p-3 bg-danger-subtle text-danger rounded-3 flex-shrink-0">
-              <i class="bi bi-file-earmark-pdf-fill fs-2"></i>
-            </div>
+        <div class="card-custom p-4 h-100" style="border-left: 4px solid var(--muh-blue);">
+          <div class="d-flex justify-content-between align-items-start gap-3">
             <div class="flex-grow-1">
               <h5 class="fw-bold text-dark mb-1">{{ dok.judul }}</h5>
-              <small class="text-muted d-block mb-2">
-                <i class="bi bi-clock me-1"></i>Diunggah: {{ dok.tanggal_unggah|date:"d M Y" }}
+              <small class="d-block mb-2 tabular-nums" style="color: var(--ink-subtle);">
+                Diunggah: {{ dok.tanggal_unggah|date:"d M Y" }}
               </small>
               {% if dok.keterangan %}
-                <p class="text-muted small mb-3">{{ dok.keterangan }}</p>
+                <p class="small mb-3" style="color: var(--ink-muted);">{{ dok.keterangan }}</p>
               {% endif %}
-              <a href="{{ dok.berkas.url }}" target="_blank" download class="btn btn-sm btn-muh-primary">
-                <i class="bi bi-download me-1"></i> Unduh Berkas
+              <a href="{{ dok.berkas.url }}" target="_blank" download class="btn btn-muh-primary btn-sm">
+                Unduh Berkas &darr;
               </a>
             </div>
           </div>
         </div>
       </div>
     {% empty %}
-      <div class="col-12 text-center py-5">
-        <div class="card card-custom p-5 mx-auto" style="max-width: 500px;">
-          <i class="bi bi-folder2-open fs-1 text-muted mb-3"></i>
-          <h5 class="fw-bold text-dark">Belum Ada Dokumen</h5>
-          <p class="text-muted small mb-0">Belum ada dokumen atau surat edaran publikasi yang diunggah saat ini.</p>
+      <div class="col-12 text-center py-4">
+        <div class="card-custom p-5 mx-auto" style="max-width: 500px;">
+          <h5 class="fw-bold text-dark mb-1">Belum Ada Dokumen</h5>
+          <p class="small mb-0" style="color: var(--ink-muted);">Belum ada dokumen atau surat edaran publikasi yang diunggah saat ini.</p>
         </div>
       </div>
     {% endfor %}

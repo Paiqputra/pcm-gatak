@@ -4,79 +4,68 @@
 {% block title %}Sumber Informasi & Transparansi Data | PCM GATAK{% endblock %}
 
 {% block content %}
-<!-- Page Header -->
-<div class="py-4 py-md-5 bg-white border-bottom">
-  <div class="container text-center">
-    <span class="badge badge-muh mb-2">Transparansi & Integritas Akademik</span>
-    <h1 class="fw-extrabold text-dark mb-2">Sumber Informasi & Verifikasi Data</h1>
-    <p class="text-muted mx-auto mb-0" style="max-width: 700px;">
-      Seluruh informasi pada website ini disusun berdasarkan dokumen internal PCM Gatak dan publikasi resmi persyarikatan. Kami tidak mengarang data organisasi demi menjaga akurasi dan etika informasi.
+<div class="page-header-pcm">
+  <div class="container">
+    <span class="section-tag">Transparansi &amp; Verifikasi</span>
+    <h1>Sumber Informasi &amp; Verifikasi Data</h1>
+    <p class="mb-0" style="color: var(--ink-muted); max-width: 700px;">
+      Daftar dokumen internal PCM Gatak dan publikasi resmi persyarikatan yang menjadi rujukan penyusunan data pada website ini.
     </p>
   </div>
 </div>
 
 <div class="container py-4 py-md-5">
 
-  <!-- Bagian 1: Dokumen Internal PCM Gatak -->
-  <div class="mb-5">
-    <div class="d-flex align-items-center gap-2 mb-3">
-      <span class="p-2 rounded bg-success text-white">
-        <i class="bi bi-file-earmark-text-fill"></i>
-      </span>
-      <div>
-        <h4 class="fw-bold text-dark mb-0">1. Dokumen Internal PCM Gatak</h4>
-        <small class="text-muted">Dokumen resmi yang diserahkan oleh pihak pengurus Cabang Gatak</small>
-      </div>
+  <!-- Bagian 1: Dokumen Internal -->
+  <section class="mb-5">
+    <div class="mb-3">
+      <h2 class="h4 mb-1" style="color: var(--muh-blue-dark);">1. Dokumen Internal PCM Gatak</h2>
+      <p class="small mb-0" style="color: var(--ink-muted);">Dokumen resmi yang diserahkan oleh pihak pengurus Cabang Gatak.</p>
     </div>
 
-    <div class="card card-custom p-0 overflow-hidden shadow-sm">
+    <div class="card-custom overflow-hidden">
       <div class="table-responsive">
-        <table class="table table-custom table-hover mb-0">
+        <table class="table-custom">
           <thead>
             <tr>
-              <th style="width: 50px;">No</th>
+              <th style="width: 50px;" class="text-center">No</th>
               <th>Nama Dokumen</th>
               <th>Data yang Digunakan</th>
-              <th>Tanggal Akses / Pengolahan</th>
-              <th>Status Verifikasi</th>
+              <th>Tanggal Akses</th>
+              <th>Status</th>
             </tr>
           </thead>
           <tbody>
             {% for s in sumber_internal %}
               <tr>
-                <td class="text-center fw-bold text-muted">{{ forloop.counter }}</td>
-                <td class="fw-bold text-success">{{ s.nama_sumber }}</td>
+                <td class="text-center tabular-nums" style="color: var(--ink-subtle);">{{ forloop.counter }}</td>
+                <td class="fw-bold" style="color: var(--muh-blue);">{{ s.nama_sumber }}</td>
                 <td>{{ s.jenis_informasi }}</td>
-                <td>{{ s.tanggal_akses|date:"d F Y" }}</td>
-                <td><span class="badge bg-success-subtle text-success"><i class="bi bi-check-circle me-1"></i>Terverifikasi</span></td>
+                <td class="tabular-nums small" style="color: var(--ink-muted);">{{ s.tanggal_akses|date:"d F Y" }}</td>
+                <td class="small" style="color: var(--muh-green);"><span class="status-dot" style="background-color: var(--muh-green);"></span>Terverifikasi</td>
               </tr>
             {% endfor %}
           </tbody>
         </table>
       </div>
     </div>
-  </div>
+  </section>
 
-  <!-- Bagian 2: Sumber Publik & Media Resmi -->
-  <div class="mb-5">
-    <div class="d-flex align-items-center gap-2 mb-3">
-      <span class="p-2 rounded bg-primary text-white">
-        <i class="bi bi-globe2"></i>
-      </span>
-      <div>
-        <h4 class="fw-bold text-dark mb-0">2. Sumber Website & Publikasi Media Resmi</h4>
-        <small class="text-muted">Tautan publik terverifikasi yang digunakan untuk latar belakang dan warta kegiatan</small>
-      </div>
+  <!-- Bagian 2: Sumber Publik -->
+  <section class="mb-5">
+    <div class="mb-3">
+      <h2 class="h4 mb-1" style="color: var(--muh-blue-dark);">2. Sumber Website &amp; Media Resmi</h2>
+      <p class="small mb-0" style="color: var(--ink-muted);">Tautan publik terverifikasi untuk latar belakang sejarah, visi-misi AD/ART, alamat sekolah, dan warta kegiatan.</p>
     </div>
 
-    <div class="card card-custom p-0 overflow-hidden shadow-sm">
+    <div class="card-custom overflow-hidden">
       <div class="table-responsive">
-        <table class="table table-custom table-hover mb-0">
+        <table class="table-custom">
           <thead>
             <tr>
-              <th style="width: 50px;">No</th>
+              <th style="width: 50px;" class="text-center">No</th>
               <th>Nama Sumber</th>
-              <th>URL / Tautan Asli</th>
+              <th>Tautan Asli</th>
               <th>Data yang Digunakan</th>
               <th>Tanggal Akses</th>
             </tr>
@@ -84,36 +73,33 @@
           <tbody>
             {% for s in sumber_publik %}
               <tr>
-                <td class="text-center fw-bold text-muted">{{ forloop.counter }}</td>
+                <td class="text-center tabular-nums" style="color: var(--ink-subtle);">{{ forloop.counter }}</td>
                 <td class="fw-bold text-dark">{{ s.nama_sumber }}</td>
                 <td>
                   {% if s.url_sumber %}
-                    <a href="{{ s.url_sumber }}" target="_blank" rel="noopener noreferrer" class="text-success text-break small">
-                      {{ s.url_sumber|truncatechars:45 }} <i class="bi bi-box-arrow-up-right ms-1"></i>
+                    <a href="{{ s.url_sumber }}" target="_blank" rel="noopener noreferrer" class="small text-break" style="color: var(--muh-blue);">
+                      {{ s.url_sumber|truncatechars:45 }} &#8599;
                     </a>
                   {% else %}
                     <span class="text-muted">-</span>
                   {% endif %}
                 </td>
-                <td class="small text-muted">{{ s.jenis_informasi }}</td>
-                <td class="small">{{ s.tanggal_akses|date:"d M Y" }}</td>
+                <td class="small" style="color: var(--ink-muted);">{{ s.jenis_informasi }}</td>
+                <td class="small tabular-nums" style="color: var(--ink-muted);">{{ s.tanggal_akses|date:"d M Y" }}</td>
               </tr>
             {% endfor %}
           </tbody>
         </table>
       </div>
     </div>
-  </div>
+  </section>
 
-  <!-- Catatan Integritas Data Pribadi -->
-  <div class="card card-custom p-4 bg-light border-0">
-    <h5 class="fw-bold text-dark mb-2">
-      <i class="bi bi-shield-check text-success me-2"></i>Komitmen Perlindungan Privasi
-    </h5>
-    <ul class="text-muted small mb-0 ps-3">
-      <li class="mb-1">Nomor WhatsApp dan telepon pribadi pimpinan maupun ketua ranting tidak dipublikasikan demi menjaga privasi pengurus persyarikatan.</li>
-      <li class="mb-1">Foto kegiatan atau pimpinan hanya menggunakan aset yang memiliki lisensi terbuka atau foto simbolis Muhammadiyah tanpa manipulasi identitas.</li>
-      <li>Informasi sejarah khusus PCM Gatak dan visi-misi resmi tidak dikarang, melainkan menunggu keputusan resmi dari pengurus cabang yang bersangkutan.</li>
+  <div class="note-brand">
+    <strong class="d-block mb-1">Komitmen Perlindungan Privasi &amp; Akurasi</strong>
+    <ul class="small mb-0 ps-3">
+      <li>Nomor WhatsApp dan telepon pribadi pimpinan maupun ketua ranting tidak dipublikasikan demi menjaga privasi pengurus.</li>
+      <li>Data sejarah, maksud-tujuan persyarikatan, alamat sekolah, dan warta kegiatan diambil dari dokumen internal serta situs resmi Muhammadiyah &amp; Kemendikdasmen.</li>
+      <li>Jika ada data spesifik tingkat cabang yang belum dirilis resmi, statusnya tetap ditulis transparan tanpa mengarang.</li>
     </ul>
   </div>
 
