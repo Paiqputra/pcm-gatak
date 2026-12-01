@@ -13,7 +13,7 @@ Proyek ini dibangun menggunakan **Django 6.x**, **Python 3.13**, dan package man
 | 1 | **Alif Paiq Saputra** | L200240226 | Backend, Arsitektur Database & Docker | [@Paiqputra](https://github.com/Paiqputra) |
 | 2 | **Farih Abdillah** | L200240234 | Fitur Pencarian Berita, CI/CD GitHub Actions & Testing | [@l200240234-web](https://github.com/l200240234-web) |
 | 3 | **Raditya Ramadhani Listyananda** | L200240243 | Frontend, UI/UX, Template Django & Responsivitas | [@l200240234-web](https://github.com/l200240234-web) |
-| 4 | **Ilham Yahya Haris Maulana** | L200240242 |  Pengembangan Halaman Profil Organisasi, Pimpinan, Ranting & Amal Usaha | [@l200240234-web](https://github.com/l200240234-web) |
+| 4 | **Ilham Yahya Haris Maulana** | L200240242 |  Pengembangan Halaman Profil Organisasi, Pimpinan, Ranting & Amal Usaha | [@Zenith1123](https://github.com/l200240234-web) |
 | 5 | **Fergiawan Listanto** | L200240234 | Pengembangan Berita, Agenda, Unduhan, Kontak & Sumber Informasi| [@l200240234-web](https://github.com/l200240234-web) |
 
 * **Mata Kuliah:** Pemrograman Web berbasis Framework (TIF1336)
