@@ -230,3 +230,19 @@ class PCMWebsiteTests(TestCase):
         response = self.client.get(url)
         self.assertEqual(response.status_code, 200)
         self.assertNotContains(response, self.berita_terbit.judul)
+
+    # ------------------------------------------------------------------------
+    # Test 9: Fitur Filter Kategori Berita
+    # ------------------------------------------------------------------------
+    def test_filter_kategori_berita(self):
+        self.berita_terbit.kategori = "Dakwah"
+        self.berita_terbit.save()
+        url_cocok = reverse('website:berita_daftar') + '?kategori=Dakwah'
+        res_cocok = self.client.get(url_cocok)
+        self.assertEqual(res_cocok.status_code, 200)
+        self.assertContains(res_cocok, self.berita_terbit.judul)
+
+        url_lain = reverse('website:berita_daftar') + '?kategori=Ekonomi'
+        res_lain = self.client.get(url_lain)
+        self.assertEqual(res_lain.status_code, 200)
+        self.assertNotContains(res_lain, self.berita_terbit.judul)

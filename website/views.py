@@ -93,14 +93,16 @@ def amal_usaha(request):
     Halaman Amal Usaha Muhammadiyah (AUM) 23 Unit Pendidikan
     Dikelompokkan berdasarkan: PAUD/TK, MIM, SMP, SMA, dan Boarding School (MBS).
     """
+    semua_aum = AmalUsaha.objects.all()
     paud_tk = AmalUsaha.objects.filter(kategori_pendidikan='paud_tk')
     mim = AmalUsaha.objects.filter(kategori_pendidikan='mim')
     smp = AmalUsaha.objects.filter(kategori_pendidikan='smp')
     sma = AmalUsaha.objects.filter(kategori_pendidikan='sma')
     boarding_school = AmalUsaha.objects.filter(kategori_pendidikan='boarding_school')
-    total_aum = AmalUsaha.objects.count()
+    total_aum = semua_aum.count()
 
     context = {
+        'semua_aum': semua_aum,
         'paud_tk': paud_tk,
         'mim': mim,
         'smp': smp,
@@ -112,9 +114,13 @@ def amal_usaha(request):
 
 
 def berita_daftar(request):
-    """Halaman Daftar Berita dengan fitur pencarian dan paginasi 6 artikel per halaman."""
+    """Halaman Daftar Berita dengan fitur pencarian, filter kategori, dan paginasi 6 artikel per halaman."""
     query = request.GET.get('q', '').strip()
+    kategori = request.GET.get('kategori', '').strip()
     berita_qs = Berita.objects.terbit()
+
+    if kategori:
+        berita_qs = berita_qs.filter(kategori__iexact=kategori)
 
     if query:
         berita_qs = berita_qs.filter(
@@ -123,6 +129,14 @@ def berita_daftar(request):
             Q(isi__icontains=query)
         )
 
+    kategori_list = (
+        Berita.objects.terbit()
+        .exclude(kategori='')
+        .values_list('kategori', flat=True)
+        .distinct()
+        .order_by('kategori')
+    )
+
     paginator = Paginator(berita_qs, 6)
     page_number = request.GET.get('page')
     page_obj = paginator.get_page(page_number)
@@ -130,7 +144,9 @@ def berita_daftar(request):
     context = {
         'page_obj': page_obj,
         'query': query,
-        'total_hasil': berita_qs.count() if query else None,
+        'kategori_aktif': kategori,
+        'kategori_list': kategori_list,
+        'total_hasil': berita_qs.count() if (query or kategori) else None,
     }
     return render(request, 'website/berita_daftar.html', context)
 
